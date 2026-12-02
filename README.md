@@ -1,8 +1,11 @@
+> [!WARNING]
+> 不要直接使用本项目的 Docker 镜像用于生产环境, 请自行 fork 并维护. 项目不保证向后兼容.
+
 ## 文档
 
 [https://blog.yeqing.net/acg-api/](https://blog.yeqing.net/acg-api/)
 
-## 图片
+## 获取图片
 
 QQ群: [959731247](https://qm.qq.com/q/oOJXedC0BG)
 
@@ -59,18 +62,16 @@ docker compose up -d
 server {
     listen 80 ;
 
-    # 获取真实IP
     real_ip_recursive on ;
     set_real_ip_from 0.0.0.0/0 ;
     real_ip_header X-Forwarded-For ;
 
-    # 全部请求交给 acg-api
     location / {
         proxy_pass http://127.0.0.1:8080 ;
         proxy_set_header Host $host ;
         proxy_set_header X-Real-IP $remote_addr ;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for ;
-        proxy_set_header X-Forwarded-Proto $scheme ;
+        proxy_set_header X-Forwarded-Proto https ;
     }
 }
 ```
